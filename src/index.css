@@ -1,0 +1,194 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cream-50: #fffdf8;
+  --color-cream-100: #fbf6ea;
+  --color-cream-200: #efe4ca;
+  --color-cream-300: #dfd0ad;
+
+  --color-ink-950: #2c1c0d;
+  --color-ink-900: #553819;
+  --color-ink-700: #695339;
+  --color-ink-500: #877358;
+
+  --color-honey-200: #f6dc93;
+  --color-honey-400: #e5af3e;
+  --color-honey-600: #c4711b;
+  --color-honey-800: #8d5218;
+
+  --color-sage-100: #e3e9de;
+  --color-sage-300: #b8c5ae;
+  --color-sage-600: #556950;
+  --color-sage-800: #313f2e;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream-100);
+    color: var(--color-ink-950);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-cream-100);
+    background-image: radial-gradient(rgba(138, 107, 50, 0.055) 1px, transparent 0);
+    background-size: 18px 18px;
+    color: var(--color-ink-950);
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-honey-600);
+    outline-offset: 3px;
+  }
+
+  svg [role="button"]:focus-visible {
+    outline: none;
+    filter: drop-shadow(0 0 5px rgba(196, 113, 27, 0.9));
+  }
+}
+
+@keyframes pollenFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(10px, -18px, 0) scale(1.15);
+    opacity: 0.75;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes honeyDrip {
+  0%,
+  100% {
+    transform: scaleY(0.96);
+  }
+  50% {
+    transform: scaleY(1.05);
+  }
+}
+
+.pollen-particle {
+  animation: pollenFloat var(--pollen-duration, 9s) ease-in-out infinite;
+  animation-delay: var(--pollen-delay, 0s);
+}
+
+.pin-pulse {
+  animation: pulseRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.honey-ribbon-motion {
+  transform-origin: top center;
+  animation: honeyDrip 4.5s ease-in-out infinite;
+}
+
+@keyframes gentleBeeBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(3px, -5px, 0);
+  }
+}
+
+.bee-hover-motion {
+  animation: gentleBeeBob 4.2s ease-in-out infinite;
+}
+
+@keyframes wingFlutterLeft {
+  0%,
+  100% {
+    transform: rotate(0deg) scaleX(1);
+  }
+  50% {
+    transform: rotate(-28deg) scaleX(0.92);
+  }
+}
+
+@keyframes wingFlutterRight {
+  0%,
+  100% {
+    transform: rotate(0deg) scaleX(1);
+  }
+  50% {
+    transform: rotate(28deg) scaleX(0.92);
+  }
+}
+
+@keyframes airflowWave {
+  0% {
+    stroke-dashoffset: 28;
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.2;
+  }
+}
+
+.bee-wing-flutter-left {
+  animation: wingFlutterLeft 0.14s ease-in-out infinite;
+}
+
+.bee-wing-flutter-right {
+  animation: wingFlutterRight 0.14s ease-in-out infinite;
+}
+
+.comb-airflow-wave {
+  stroke-dasharray: 8 6;
+  animation: airflowWave 0.9s linear infinite;
+}
+
+.honey-story-dialog::backdrop {
+  background: rgb(44 28 13 / 55%);
+  backdrop-filter: blur(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pollen-particle,
+  .pin-pulse,
+  .honey-ribbon-motion,
+  .bee-hover-motion,
+  .bee-wing-flutter-left,
+  .bee-wing-flutter-right,
+  .comb-airflow-wave {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "description": "Explore three real honey varieties through floral stories, five visual senses, matching jar photographs and nine practical recipes with twenty photographed ingredient and serving combinations.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "The Honey Archive",
+  "language": "en",
+  "icons": {
+    "icon": "/favicon.svg"
+  }
+}
